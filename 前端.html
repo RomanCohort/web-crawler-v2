@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+	<!--
+		简要说明：
+		这是一个非常简单的前端示例页面，用于填写目标网站地址、用户名、密码、user-agent 等信息。
+		重要提示：
+		- 仅作学习与演示用途，请勿用于任何非法行为。
+		- 不要在真实环境中以明文方式收集或存储密码，生产环境请使用 HTTPS、后端验证和安全存储机制。
+	-->
+	<meta charset="utf-8">
+	<title>指定网站连点器 - 简易前端</title>
+</head>
+<body>
+	<!-- 页面顶部说明 -->
+	<p>本网站为示例项目，功能与稳定性未保证，请勿用于非法用途。此连点器仅用于带有普通验证码的网站的演示。</p>
+
+	<!-- 网站地址 -->
+	<label for="url">请输入网址：</label>
+	<input id="url" name="Website" type="text" value="http://">
+	<button id="submit">提交</button>
+	<br>
+
+	<!-- 用户名 -->
+	<label for="username">请输入用户名：</label>
+	<input id="username" name="Username" type="text" value="">
+	<br>
+
+	<!-- 密码（实际请使用 type="password"） -->
+	<label for="password">请输入密码：</label>
+	<input id="password" name="Password" type="password" value="">
+	<br>
+
+	<!-- 其他用户输入 -->
+	<label for="want">你要找到什么：</label>
+	<input id="want" name="Want" type="text" value="">
+	<br>
+
+	<!-- user-agent 输入：可留空以使用默认浏览器 UA -->
+	<label for="user_agent">输入你的 User-Agent：</label>
+	<input id="user_agent" name="USERAGENT" type="text" value="">
+	<br>
+
+	<button id="start">开始</button>
+
+	<!-- 占位表单：提交到本地运行的后端服务（import_requests.py 提供 /run 接口） -->
+	<form id="runner_form" method="post" action="http://127.0.0.1:5000/run">
+		<input type="hidden" name="_source" value="frontend">
+		<input type="hidden" name="Website" id="f_Website">
+		<input type="hidden" name="USERAGENT" id="f_USERAGENT">
+		<input type="hidden" name="Username" id="f_Username">
+		<input type="hidden" name="Password" id="f_Password">
+		<input type="hidden" name="Want" id="f_Want">
+		<input type="hidden" name="click_times" id="f_click_times" value="1">
+	</form>
+
+	<script>
+		// 将页面上的独立输入复制到隐藏表单并提交
+		document.getElementById('submit').addEventListener('click', function() {
+			document.getElementById('f_Website').value = document.getElementById('url').value;
+			document.getElementById('f_USERAGENT').value = document.getElementById('user_agent').value;
+			document.getElementById('f_Username').value = document.getElementById('username').value;
+			document.getElementById('f_Password').value = document.getElementById('password').value;
+			document.getElementById('f_Want').value = document.getElementById('want').value;
+			// 通过提交按钮仅做一次提交
+			document.getElementById('runner_form').submit();
+		});
+
+		// 开始按钮执行连续点击（将 click_times 设置为 5 并提交）
+		document.getElementById('start').addEventListener('click', function() {
+			document.getElementById('f_Website').value = document.getElementById('url').value;
+			document.getElementById('f_USERAGENT').value = document.getElementById('user_agent').value;
+			document.getElementById('f_Username').value = document.getElementById('username').value;
+			document.getElementById('f_Password').value = document.getElementById('password').value;
+			document.getElementById('f_Want').value = document.getElementById('want').value;
+			document.getElementById('f_click_times').value = 5; // 默认连续点击 5 次，可按需修改或添加输入框
+			document.getElementById('runner_form').submit();
+		});
+	</script>
+
+	<p>不清楚什么是 User-Agent？点下面的链接查看说明：</p>
+	<a href="https://blog.csdn.net/Inochigohan/article/details/120636769" target="_blank">查看 User-Agent 说明 (CSDN)</a>
+</body>
+</html>

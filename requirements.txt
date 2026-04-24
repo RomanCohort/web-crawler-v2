@@ -1,0 +1,9 @@
+requests
+beautifulsoup4
+pillow
+numpy
+pyautogui
+# torch 单独安装（体积较大），请根据你的 CUDA/CPU 环境安装，例如：
+# CPU 直装（示例，可能需要指定清华镜像或官方索引）：
+# pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+# 或者参考 https://pytorch.org 获取适合你系统的安装命令
